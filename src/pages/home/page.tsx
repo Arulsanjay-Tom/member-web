@@ -1,46 +1,46 @@
-
-import { useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import SearchBar from '../../components/base/SearchBar';
-import Card from '../../components/base/Card';
-import { specialties } from '../../mocks/specialties';
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import SearchBar from "../../components/base/SearchBar";
+import Card from "../../components/base/Card";
+import { specialties } from "../../mocks/specialties";
 import icons from "../../assects/images/tom_excel_logo.png";
-import { useMotionValue, useTransform, animate, motion } from 'framer-motion';
+import { useMotionValue, useTransform, animate, motion } from "framer-motion";
 
 export default function Home() {
-  const [searchQuery, setSearchQuery] = useState('');
+  const [searchQuery, setSearchQuery] = useState("");
   const navigate = useNavigate();
 
-  const filteredSpecialties = specialties.filter(specialty =>
-    specialty.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    specialty.description.toLowerCase().includes(searchQuery.toLowerCase())
+  const filteredSpecialties = specialties.filter(
+    (specialty) =>
+      specialty.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      specialty.description.toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   const handleSearch = (query: string) => {
     setSearchQuery(query);
   };
-const cardVariants = {
+  const cardVariants = {
     hidden: { opacity: 0, y: 50, scale: 0.9 },
-    visible: { 
-      opacity: 1, 
-      y: 0, 
+    visible: {
+      opacity: 1,
+      y: 0,
       scale: 1,
-      transition: { duration: 0.6, ease: "easeOut" } 
+      transition: { duration: 0.6, ease: "easeOut" },
     },
-    hover: { 
-      scale: 1.05, 
-      boxShadow: "0px 10px 25px rgba(0,0,0,0.15)" 
+    hover: {
+      scale: 1.05,
+      boxShadow: "0px 10px 25px rgba(0,0,0,0.15)",
     },
   };
   const handleSpecialtyClick = (specialtyId: number) => {
     navigate(`/doctors/${specialtyId}`);
   };
-interface CounterProps {
-  from?: number;
-  to: number;
-  duration?: number;
-}
- const stats = [
+  interface CounterProps {
+    from?: number;
+    to: number;
+    duration?: number;
+  }
+  const stats = [
     {
       icon: "ri-user-heart-line",
       to: 200,
@@ -61,20 +61,20 @@ interface CounterProps {
     },
   ];
 
-const Counter: React.FC<CounterProps> = ({ from = 0, to, duration = 2 }) => {
-  const count = useMotionValue(from);
-  const rounded = useTransform(count, (latest) => Math.floor(latest));
+  const Counter: React.FC<CounterProps> = ({ from = 0, to, duration = 2 }) => {
+    const count = useMotionValue(from);
+    const rounded = useTransform(count, (latest) => Math.floor(latest));
 
-  useEffect(() => {
-    const controls = animate(count, to, {
-      duration,
-      ease: "easeOut",
-    });
-    return controls.stop;
-  }, [count, to, duration]);
+    useEffect(() => {
+      const controls = animate(count, to, {
+        duration,
+        ease: "easeOut",
+      });
+      return controls.stop;
+    }, [count, to, duration]);
 
-  return <motion.span>{rounded}</motion.span>;
-};
+    return <motion.span>{rounded}</motion.span>;
+  };
   return (
     <div className="min-h-screen bg-gradient-to-br from-secondary-50 to-white">
       {/* Header */}
@@ -86,7 +86,10 @@ const Counter: React.FC<CounterProps> = ({ from = 0, to, duration = 2 }) => {
                 {/* <i className="ri-hospital-line text-white text-xl"></i> */}
                 <img src={icons} alt="Hadi Clinic" className="h-10 w-auto" />
               </div>
-              <h1 className="text-2xl font-bold text-gray-900" style={{ fontFamily: '"Pacifico", serif' }}>
+              <h1
+                className="text-2xl font-bold text-gray-900"
+                style={{ fontFamily: '"Pacifico", serif' }}
+              >
                 {/* MediBook */}
               </h1>
             </div>
@@ -111,7 +114,7 @@ const Counter: React.FC<CounterProps> = ({ from = 0, to, duration = 2 }) => {
           <p className="text-xl text-[#510f30] mb-8">
             Book appointments with top specialists in Kuwait
           </p>
-          
+
           {/* Search Bar */}
           <div className="max-w-2xl mx-auto">
             <SearchBar
@@ -147,85 +150,81 @@ const Counter: React.FC<CounterProps> = ({ from = 0, to, duration = 2 }) => {
           </div>
         </div> */}
 
+        {/* <section className="py-12 bg-gray-50"> */}
+        <div className="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          {/* Doctors */}
+          <motion.div
+            // variants={cardVariants}
+            initial="hidden"
+            whileInView="visible"
+            whileHover="hover"
+            viewport={{ once: true }}
+            className="text-center p-6 bg-white rounded-2xl shadow-md cursor-pointer"
+          >
+            <motion.div
+              animate={{ scale: [1, 1.2, 1] }}
+              transition={{ repeat: Infinity, duration: 2 }}
+              className="w-12 h-12 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <i className="ri-user-heart-line text-primary-600 text-2xl"></i>
+            </motion.div>
+            <h3 className="text-2xl font-bold text-gray-900">
+              <Counter from={0} to={200} duration={2} />+
+            </h3>
+            <p className="text-gray-600">Expert Doctors</p>
+          </motion.div>
 
+          {/* Medical Centers */}
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            whileHover="hover"
+            viewport={{ once: true }}
+            className="text-center p-6 bg-white rounded-2xl shadow-md cursor-pointer"
+          >
+            <motion.div
+              animate={{ scale: [1, 1.2, 1] }}
+              transition={{ repeat: Infinity, duration: 2, delay: 0.3 }}
+              className="w-12 h-12 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <i className="ri-hospital-line text-primary-600 text-2xl"></i>
+            </motion.div>
+            <h3 className="text-2xl font-bold text-gray-900">
+              <Counter from={0} to={50} duration={2} />+
+            </h3>
+            <p className="text-gray-600">Medical Centers</p>
+          </motion.div>
 
- {/* <section className="py-12 bg-gray-50"> */}
-      <div className="container mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-      
-      {/* Doctors */}
-      <motion.div
-        // variants={cardVariants}
-        initial="hidden"
-        whileInView="visible"
-        whileHover="hover"
-        viewport={{ once: true }}
-        className="text-center p-6 bg-white rounded-2xl shadow-md cursor-pointer"
-      >
-        <motion.div
-          animate={{ scale: [1, 1.2, 1] }}
-          transition={{ repeat: Infinity, duration: 2 }}
-          className="w-12 h-12 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4"
-        >
-          <i className="ri-user-heart-line text-primary-600 text-2xl"></i>
-        </motion.div>
-        <h3 className="text-2xl font-bold text-gray-900">
-          <Counter from={0} to={200} duration={2} />+
-        </h3>
-        <p className="text-gray-600">Expert Doctors</p>
-      </motion.div>
-
-      {/* Medical Centers */}
-      <motion.div
-        initial="hidden"
-        whileInView="visible"
-        whileHover="hover"
-        viewport={{ once: true }}
-        className="text-center p-6 bg-white rounded-2xl shadow-md cursor-pointer"
-      >
-        <motion.div
-          animate={{ scale: [1, 1.2, 1] }}
-          transition={{ repeat: Infinity, duration: 2, delay: 0.3 }}
-          className="w-12 h-12 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4"
-        >
-          <i className="ri-hospital-line text-primary-600 text-2xl"></i>
-        </motion.div>
-        <h3 className="text-2xl font-bold text-gray-900">
-          <Counter from={0} to={50} duration={2} />+
-        </h3>
-        <p className="text-gray-600">Medical Centers</p>
-      </motion.div>
-
-      {/* Appointments */}
-      <motion.div
-        // variants={cardVariants}
-        initial="hidden"
-        whileInView="visible"
-        whileHover="hover"
-        viewport={{ once: true }}
-        className="text-center p-6 bg-white rounded-2xl shadow-md cursor-pointer"
-      >
-        <motion.div
-          animate={{ scale: [1, 1.2, 1] }}
-          transition={{ repeat: Infinity, duration: 2, delay: 0.6 }}
-          className="w-12 h-12 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4"
-        >
-          <i className="ri-calendar-check-line text-primary-600 text-2xl"></i>
-        </motion.div>
-        <h3 className="text-2xl font-bold text-gray-900">
-          <Counter from={0} to={10000} duration={3} />+
-        </h3>
-        <p className="text-gray-600">Appointments Booked</p>
-      </motion.div>
-    </div>
-    {/* </section> */}
-
+          {/* Appointments */}
+          <motion.div
+            // variants={cardVariants}
+            initial="hidden"
+            whileInView="visible"
+            whileHover="hover"
+            viewport={{ once: true }}
+            className="text-center p-6 bg-white rounded-2xl shadow-md cursor-pointer"
+          >
+            <motion.div
+              animate={{ scale: [1, 1.2, 1] }}
+              transition={{ repeat: Infinity, duration: 2, delay: 0.6 }}
+              className="w-12 h-12 bg-secondary-100 rounded-full flex items-center justify-center mx-auto mb-4"
+            >
+              <i className="ri-calendar-check-line text-primary-600 text-2xl"></i>
+            </motion.div>
+            <h3 className="text-2xl font-bold text-gray-900">
+              <Counter from={0} to={10000} duration={3} />+
+            </h3>
+            <p className="text-gray-600">Appointments Booked</p>
+          </motion.div>
+        </div>
+        {/* </section> */}
 
         {/* Specialties Section */}
         <div className="mb-8">
           <h3 className="text-2xl font-[900] text-[#510f30] mb-6">
             Choose Your Specialty
           </h3>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredSpecialties.map((specialty) => (
               <Card
@@ -248,9 +247,7 @@ const Counter: React.FC<CounterProps> = ({ from = 0, to, duration = 2 }) => {
                   <h4 className="text-xl font-bold text-gray-900 mb-2">
                     {specialty.name}
                   </h4>
-                  <p className="text-gray-600 mb-4">
-                    {specialty.description}
-                  </p>
+                  <p className="text-gray-600 mb-4">{specialty.description}</p>
                   <div className="flex items-center justify-between">
                     <span className="text-primary-600 font-medium">
                       View Doctors
